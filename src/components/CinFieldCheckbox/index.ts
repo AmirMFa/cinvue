@@ -1,0 +1,1 @@
+export { default as CinFieldCheckbox } from "./CinFieldCheckbox.vue";

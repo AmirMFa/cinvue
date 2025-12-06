@@ -1,0 +1,163 @@
+@startuml design
+
+object Pages {
+    + index: IndexPage
+    + view: ViewPage
+}
+
+class CinTable {
+    + component DataTable
+    + component Column
+    + component Button
+    + component TriStateCheckbox
+
+}
+class CinActionTable {
+    + component action
+    + component CustomAction
+
+}
+class CinFormModal {
+    + component Form
+    + component CustomForm
+
+}
+
+object IndexPage {
+
+}
+
+object ViewPage {
+
+}
+
+
+interface CinPageInterface {
+    IndexPage
+    ViewPage
+
+}
+
+IndexPage --> CinTable
+ViewPage --> CinActionTable
+
+IndexPage --> CinActionTable
+ViewPage --> CinTable
+
+IndexPage --> CinFormModal
+ViewPage --> CinFormModal
+
+Pages --> IndexPage
+Pages --> ViewPage
+
+IndexPage --> CinPageInterface
+ViewPage --> CinPageInterface
+
+IndexPage --> PagesComposables
+ViewPage --> PagesComposables
+
+
+CinFormModal --> FormEnums
+CinTable --> TableComposables
+
+interface CinInterface {
+    CinVuePlugin
+    cin-calender
+    cin-dynamic
+    cin-editor
+    cin-form
+    cin-json
+    cin-model
+    cin-object
+    cin-router
+    cin-selector
+    cin-sidebar
+    cin-table
+    cin-confirm
+}
+
+enum FormEnums{
+    CinFormState
+    modeErrorForm
+}
+
+
+object TableComposables {
+    useGetOptionsTableRequest
+    useTableActions
+    useTableFilter
+}
+object PagesComposables {
+    CinRouterBuilder
+    useDynamicModel
+}
+
+
+
+object CinTableCell {
+    + Boolean: String
+    + String: String
+    + data: String
+    + currency: String
+}
+
+class "CinDynamicInput" {
+    + components: List<String>
+}
+
+
+CinCalendar --> CinInterface
+CinModelSelector --> CinInterface
+CinObjectInput --> CinInterface
+CinEnumSelector --> CinInterface
+Checkbox --> CinInterface
+InputNumber --> CinInterface
+Password --> CinInterface
+InputMask --> CinInterface
+CinJsonViewer --> CinInterface
+CinEditor --> CinInterface
+CinFileUpload --> CinInterface
+InputText --> CinInterface
+CinTableCell --> CinInterface
+CinFormModal --> CinInterface
+
+
+CinFormModal --> CinDynamicInput
+CinTable --> CinDynamicInput
+
+CinDynamicInput --> CinCalendar
+CinDynamicInput --> CinModelSelector
+CinDynamicInput --> CinObjectInput
+CinDynamicInput --> CinEnumSelector
+CinDynamicInput --> Checkbox
+CinDynamicInput --> InputNumber
+CinDynamicInput --> Password
+CinDynamicInput --> InputMask
+CinDynamicInput --> CinJsonViewer
+CinDynamicInput --> CinEditor
+CinDynamicInput --> CinFileUpload
+CinDynamicInput --> InputText
+CinTable --> CinTableCell
+
+
+
+
+
+
+' enum            LoadMoreMode
+' abstract        abstract
+' abstract class  "abstract class"
+' annotation      annotation
+' circle          circle
+' ()              circle_short_form
+' class           class
+' class           class_stereo  <<stereotype>>
+' diamond         diamond
+' <>              diamond_short_form
+' entity          entity
+' exception       exception
+' metaclass       metaclass
+' protocol        protocol
+' stereotype      stereotype
+' struct          struct
+@enduml

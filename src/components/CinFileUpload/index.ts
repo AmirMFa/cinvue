@@ -1,0 +1,1 @@
+export { default as CinFileUpload } from "./CinFileUpload.vue";

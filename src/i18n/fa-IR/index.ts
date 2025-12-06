@@ -1,0 +1,26 @@
+// This is just an example,
+// so you can safely delete all default props below
+
+export default {
+  Export: "خروجی",
+  export: "خروجی",
+  Clear: "پاک کردن",
+  Search: "جستجو",
+  View: "نمایش",
+  update: "به روز رسانی",
+  Update: "به روز رسانی",
+  delete: "حذف",
+  Delete: "حذف",
+  main: "اصلی",
+  "File Uploaded": "فایل بارگزاری شد",
+  Create: "ساخت",
+  cancel: "لغو",
+  Cancel: "لغو",
+  submit: "ثبت",
+  "noRowsFound.": "سطری پیدا نشد",
+  "Are you sure you want to delete?": "آیا مطمئن هستید که می خواهید حذف کنید؟",
+  "you have rejected": "رد کرده اید",
+  Rejected: "رد شد",
+  "copy": "کپی",
+  "Copy": "کپی",
+};
